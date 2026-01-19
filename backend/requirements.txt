@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+pydantic
+python-dotenv
+pyjwt
+cryptography
+redis
+web3
+pytest
+pytest-cov
+slowapi
+prometheus-fastapi-instrumentator
+httpx

@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: swordnet-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - ENCRYPTION_KEY=CHANGE_THIS_IN_PROD
+      - DATABASE_URL=sqlite:///./swordnet.db
+    volumes:
+      - ./backend:/app
+      - ./backend/swordnet.db:/app/swordnet.db
+    restart: always
+
+  frontend:
+    image: node:18-alpine
+    container_name: swordnet-frontend
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+    command: sh -c "npm install && npm run dev"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api
+    depends_on:
+      - backend
